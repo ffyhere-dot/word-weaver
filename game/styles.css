@@ -1,0 +1,161 @@
+/* Word Weaver's look: warm paper, deep teal, amber gold — big letters, calm panels. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #f7f1e3;
+  color: #2b2118;
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+
+#app { max-width: 1180px; margin: 0 auto; padding: 20px 24px 12px; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px; padding-bottom: 14px; margin-bottom: 18px;
+  border-bottom: 3px solid #0f766e;
+}
+.brand h1 { margin: 0; font-size: 44px; line-height: 1; letter-spacing: 2px; color: #0f766e; }
+.brand p { margin: 6px 0 0; font-size: 19px; color: #6b5d4f; }
+.stats { display: flex; align-items: flex-end; gap: 14px; }
+.stat {
+  background: #fffdf7; border: 2px solid #e5dcc8; border-radius: 12px;
+  padding: 8px 14px; text-align: center; min-width: 96px;
+}
+.stat-label { display: block; font-size: 13px; font-weight: bold; letter-spacing: 1.5px; color: #8a7a68; }
+.stat-value { display: block; font-size: 28px; font-weight: bold; line-height: 1.15; color: #2b2118; }
+.stat-value.small { font-size: 19px; }
+.howto-btn {
+  border: 2px solid #0f766e; background: #fffdf7; color: #0f766e;
+  border-radius: 12px; padding: 10px 14px; font-size: 17px; font-weight: bold; cursor: pointer;
+}
+.howto-btn:hover { background: #e6f4f2; }
+
+/* ---- play board ---- */
+.board { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+.ribbon-panel {
+  background: #fffdf7; border: 2px solid #e5dcc8; border-radius: 18px; padding: 20px 22px;
+}
+.ribbon-label { margin: 0 0 14px; font-size: 16px; font-weight: bold; letter-spacing: 0.4px; color: #6b5d4f; }
+.ribbon { display: flex; flex-wrap: wrap; gap: 6px; }
+.tile {
+  position: relative; width: 46px; height: 56px; border: 2px solid #d8cdb4; border-radius: 10px;
+  background: #fdf6e3; color: #2b2118; font-size: 26px; font-weight: bold; font-family: inherit;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 0 #d8cdb4;
+}
+.tile:hover { border-color: #0f766e; }
+.tile.golden { background: #fde68a; border-color: #d97706; color: #7c2d12; }
+.tile.selected {
+  background: #0f766e; border-color: #0b5e57; color: #ffffff;
+  transform: translateY(-4px); box-shadow: 0 6px 0 #0b5e57;
+}
+.tile.golden.selected { background: #b45309; border-color: #92400e; }
+.tile .star { position: absolute; top: 1px; right: 4px; font-size: 12px; color: #b45309; }
+.tile.selected .star { color: #fde68a; }
+
+.selection-bar { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.selection-word {
+  flex: 1; min-height: 54px; display: flex; align-items: center; justify-content: center;
+  background: #f7f1e3; border: 2px dashed #c9bda1; border-radius: 12px;
+  font-size: 34px; font-weight: bold; letter-spacing: 6px; color: #0f766e;
+}
+.btn {
+  border: none; border-radius: 12px; padding: 14px 18px;
+  font-size: 18px; font-weight: bold; font-family: inherit; cursor: pointer;
+}
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-slice { background: #0f766e; color: #fff; }
+.btn-slice:hover:not(:disabled) { background: #0b5e57; }
+.btn-ghost { background: #efe7d3; color: #2b2118; }
+.btn-ghost:hover { background: #e5dcc8; }
+.btn-action {
+  display: block; width: 100%; margin-top: 10px;
+  background: #0f766e; color: #fff; text-align: center;
+}
+.btn-action:hover { background: #0b5e57; }
+.btn-start {
+  display: block; margin: 26px auto 0; padding: 16px 34px;
+  background: #d97706; color: #fff; font-size: 22px;
+}
+.btn-start:hover { background: #b45309; }
+.key {
+  font-size: 13px; font-weight: normal; border: 1px solid currentColor;
+  border-radius: 5px; padding: 1px 6px; opacity: 0.8;
+}
+.message {
+  margin: 16px 0 0; padding: 13px 16px; border-radius: 12px;
+  font-size: 20px; line-height: 1.35; min-height: 54px;
+}
+.message.info { background: #eef4f3; color: #134e4a; border: 2px solid #99d5cf; }
+.message.success { background: #e9f7ee; color: #14532d; border: 2px solid #86c79b; }
+.message.error { background: #fdecec; color: #7f1d1d; border: 2px solid #f0a8a8; }
+.twist-strip {
+  margin-top: 16px; padding: 13px 16px; background: #fdf6e3;
+  border: 2px solid #f0dfae; border-radius: 12px; font-size: 16px; line-height: 1.5;
+}
+.twist-strip strong { color: #92400e; }
+
+.side-panel {
+  background: #fffdf7; border: 2px solid #e5dcc8; border-radius: 18px; padding: 18px 20px;
+}
+.side-panel h2, .end h2 {
+  margin: 0 0 12px; font-size: 19px; letter-spacing: 1.5px; color: #0f766e;
+}
+.woven-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.woven-chip {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #f7f1e3; border-radius: 9px; padding: 8px 12px; margin-bottom: 7px;
+}
+.woven-word { font-size: 21px; font-weight: bold; letter-spacing: 2px; }
+.woven-points { font-size: 18px; font-weight: bold; color: #0f766e; }
+.empty-note { margin: 0; font-size: 16px; color: #8a7a68; line-height: 1.5; }
+.side-note { margin: 14px 0 0; font-size: 14px; line-height: 1.5; color: #8a7a68; }
+.foot { margin-top: 18px; text-align: center; font-size: 14px; color: #a08d76; }
+
+/* ---- how-to screen ---- */
+.howto { text-align: center; padding-top: 8px; }
+.howto-kicker, .end-kicker {
+  margin: 0; font-size: 16px; font-weight: bold; letter-spacing: 4px; color: #d97706;
+}
+.howto-title { margin: 8px 0 4px; font-size: 64px; line-height: 1; letter-spacing: 3px; color: #0f766e; }
+.howto-tag { margin: 0 0 20px; font-size: 22px; color: #6b5d4f; }
+.howto-example {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fffdf7; border: 2px solid #e5dcc8; border-radius: 14px; padding: 14px 18px;
+}
+.howto-example .tile { cursor: default; }
+.howto-arrow { font-size: 18px; font-weight: bold; color: #92400e; margin-left: 8px; }
+.howto-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;
+  margin-top: 22px; text-align: left;
+}
+.howto-card {
+  background: #fffdf7; border: 2px solid #e5dcc8; border-radius: 16px; padding: 16px 18px;
+}
+.howto-card h2 { margin: 0 0 10px; font-size: 18px; letter-spacing: 1.5px; color: #0f766e; }
+.howto-card ol, .howto-card ul { margin: 0; padding-left: 20px; }
+.howto-card li { font-size: 16px; line-height: 1.55; margin-bottom: 8px; }
+
+/* ---- end screen ---- */
+.end { text-align: center; }
+.end-title { margin: 6px 0 2px; font-size: 44px; color: #0f766e; }
+.end-score-label { margin: 12px 0 0; font-size: 16px; font-weight: bold; letter-spacing: 3px; color: #8a7a68; }
+.end-score { margin: 0; font-size: 80px; line-height: 1.05; font-weight: bold; color: #d97706; }
+.end-stats {
+  display: flex; gap: 14px; justify-content: center; margin: 14px 0 16px;
+}
+.end-stat {
+  background: #fffdf7; border: 2px solid #e5dcc8; border-radius: 12px;
+  padding: 12px 18px; min-width: 200px;
+}
+.end-list {
+  display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px;
+  max-width: 720px; margin: 0 auto 8px; text-align: left;
+}
+.end .btn-ghost { display: block; margin: 12px auto 0; }
