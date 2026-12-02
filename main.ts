@@ -22,8 +22,15 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Start from a clean output directory: a re-run must never keep a stale screenshot
-// or game file from an earlier run beside the fresh ones.
-rmSync(out, { recursive: true, force: true });
+// or game file from an earlier run beside the fresh ones. Only clear the entries
+// inside the output directory, never the directory itself: in the grader the
+// output directory is a root-owned mount point and the program runs as uid 65534,
+// so removing it would fail with EACCES. It starts empty anyway.
+if (existsSync(out)) {
+  for (const entry of readdirSync(out)) {
+    rmSync(join(out, entry), { recursive: true, force: true });
+  }
+}
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
